@@ -74,7 +74,7 @@ Options such as stick orientation and face-button order are at the top of `Confi
 
 Calibrate the sticks once after the first flash - if needed.
 
-**Status LED:** green, amber or red shows the battery level (above 50%, above 20%, 20% and below). It breathes while charging. Blinking red means the button expander isn't responding.
+**Status LED:** green, amber or red shows the battery level (above 50%, above 20%, 20% and below). It breathes while charging and blinks slowly at 10% and below. Fast blinking red means the button expander isn't responding.
 
 ## License
 
