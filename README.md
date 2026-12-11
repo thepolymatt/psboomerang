@@ -32,7 +32,7 @@ As it stands, enjoy this one on PC, Steam, OR connected via USB on the PS3.
 
 The KiCad projects open in KiCad 10 with no extra library setup.
 
-You can also find the model files here: 
+You can also find the model files on [Printables](https://www.printables.com/model/1929218).
 
 ## Building one
 
@@ -74,7 +74,7 @@ Options such as stick orientation and face-button order are at the top of `Confi
 
 Calibrate the sticks once after the first flash - if needed.
 
-**Status LED:** green, amber or red shows the battery level (above 50%, above 20%, 20% and below). It breathes while charging. Blinking red means the button expander isn't responding.
+**Status LED:** green, amber or red shows the battery level (above 50%, above 20%, 20% and below). It breathes while charging. On battery it blinks slowly at 10% and below, and goes dark below about 3%. Fast blinking red means the button expander isn't responding.
 
 ## License
 
