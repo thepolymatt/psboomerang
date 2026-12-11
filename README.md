@@ -32,7 +32,7 @@ As it stands, enjoy this one on PC, Steam, OR connected via USB on the PS3.
 
 The KiCad projects open in KiCad 10 with no extra library setup.
 
-You can also find the model files here: 
+You can also find the model files on [Printables](https://www.printables.com/model/1929218).
 
 ## Building one
 
