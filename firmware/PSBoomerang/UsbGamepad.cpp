@@ -32,13 +32,36 @@ static void put16(uint8_t *p, int16_t v)
 
 UsbGamepad::UsbGamepad()
 {
-  // SDL and Steam recognize SInput by this VID/PID, as over Bluetooth. With USB CDC On Boot the core
-  // starts USB before setup(), so these have to be set during static construction.
-  USB.VID(SINPUT_USB_VID);
-  USB.PID(SINPUT_USB_PID_GENERIC);
+  // With USB CDC On Boot the core starts USB before setup(), so the names have to be set during
+  // static construction. From arduino-esp32 4.0 (ESP-IDF 6) the core's USB object is constructed
+  // after the sketch's globals and resets them to the board defaults; older cores keep them.
   USB.productName(DEVICE_NAME);
   USB.manufacturerName(DEVICE_MANUFACTURER);
   hid.addDevice(this, sizeof(kDescriptor));
+}
+
+// SDL and Steam recognize SInput by this VID/PID, as over Bluetooth. Setting them on USB during
+// static construction is undone by the core on 4.0 and later (see above), so answer the host's
+// device descriptor request here instead: it arrives at enumeration, after all constructors have
+// run. Everything except the VID/PID is what the core would report with WebUSB off, as here.
+extern "C" uint8_t const *tud_descriptor_device_cb(void)
+{
+  static tusb_desc_device_t desc;
+  desc.bLength = sizeof(desc);
+  desc.bDescriptorType = TUSB_DESC_DEVICE;
+  desc.bcdUSB = USB.usbVersion();
+  desc.bDeviceClass = USB.usbClass();
+  desc.bDeviceSubClass = USB.usbSubClass();
+  desc.bDeviceProtocol = USB.usbProtocol();
+  desc.bMaxPacketSize0 = CFG_TUD_ENDPOINT0_SIZE;
+  desc.idVendor = SINPUT_USB_VID;
+  desc.idProduct = SINPUT_USB_PID_GENERIC;
+  desc.bcdDevice = USB.firmwareVersion();
+  desc.iManufacturer = 0x01;
+  desc.iProduct = 0x02;
+  desc.iSerialNumber = 0x03;
+  desc.bNumConfigurations = 0x01;
+  return (uint8_t const *)&desc;
 }
 
 void UsbGamepad::begin(uint8_t gamepadType, uint8_t faceStyle)
